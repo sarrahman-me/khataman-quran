@@ -73,7 +73,7 @@ export default function Buat() {
           const r = await createKhataman(f);
           setBusy(false);
           if (r.ok) {
-            remember({ id: r.id, nama: f.nama, admin: r.adminToken, at: Date.now() });
+            remember({ id: r.id, nama: f.nama, judul: namaLengkap(f), admin: r.adminToken, at: Date.now() });
             setRes({ id: r.id, adminToken: r.adminToken });
             window.scrollTo({ top: 0 });
           } else setErr(r.message);

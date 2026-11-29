@@ -67,7 +67,7 @@ export function AdminPanel({ id, view, perform, onToast }: { id: string; view: P
       <div className="mt-5">
         <h3 className="font-bold">Data {m.gender === "P" ? "almarhumah" : "almarhum"}</h3>
         {!edit ? (
-          <button className="btn btn-quiet mt-2 w-full" onClick={() => setEdit(true)} aria-expanded={edit}>Ubah nama, tanggal, atau target</button>
+          <button className="btn btn-quiet mt-2 w-full" onClick={() => setEdit(true)} aria-expanded={edit}>Ubah data</button>
         ) : (
           <form
             className="mt-3 space-y-4"

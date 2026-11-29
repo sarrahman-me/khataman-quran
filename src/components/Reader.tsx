@@ -98,10 +98,13 @@ export function Reader({ n, khatamanId }: { n: number; khatamanId?: string }) {
         <p className="hint">{juzRingkas(n)}</p>
 
         {resumeInfo && (
-          <div className="card mt-3 flex flex-wrap items-center gap-2 p-3" style={{ borderColor: "var(--green)" }}>
-            <p className="min-w-0 flex-1"><span className="hint block">Terakhir dibaca</span><strong>{resumeInfo.label}</strong></p>
-            <button className="btn btn-primary btn-sm" onClick={() => goPos(resumeInfo.pos)}>Lanjutkan</button>
-            <button className="btn btn-ghost btn-sm" onClick={() => { setResume(null); store.del(posKey); }}>Dari awal</button>
+          <div className="card mt-3 p-4" style={{ borderColor: "var(--green)", borderWidth: 2 }}>
+            <p className="hint">Terakhir Anda membaca sampai</p>
+            <p className="font-serif text-lg font-semibold">{resumeInfo.label}</p>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              <button className="btn btn-primary btn-sm" onClick={() => goPos(resumeInfo.pos)}>Lanjutkan</button>
+              <button className="btn btn-quiet btn-sm" onClick={() => { setResume(null); store.del(posKey); }}>Dari awal</button>
+            </div>
           </div>
         )}
 
@@ -178,8 +181,8 @@ function FinishBar({ id, n, back }: { id: string; n: number; back: string }) {
   if (!e && open) {
     bar = (
       <div className="flex items-center gap-3">
-        <p className="min-w-0 flex-1 text-[.95rem]"><strong>Juz {n} masih kosong.</strong> <span className="hint">Mau membacanya?</span></p>
-        <button className="btn btn-primary" onClick={() => setTake(n)}>Ambil juz ini</button>
+        <p className="min-w-0 flex-1 font-bold leading-snug">Juz {n} masih kosong</p>
+        <button className="btn btn-primary shrink-0" onClick={() => setTake(n)}>Ambil juz ini</button>
       </div>
     );
   } else if (e?.mine && e.state === "reading") {

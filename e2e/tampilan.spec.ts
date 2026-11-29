@@ -21,7 +21,7 @@ test("juz 30: banyak surah, lompat surah, lanjut dari posisi terakhir", async ({
   await nav.getByRole("button", { name: /^An-Nas / }).click();
   await page.waitForTimeout(3500); // posisi disimpan tiap 3 detik
   await page.reload();
-  await expect(page.getByText("Terakhir dibaca")).toBeVisible();
+  await expect(page.getByText("Terakhir Anda membaca sampai")).toBeVisible();
   await expect(page.getByText(/An-Nas ayat \d+|Al-Falaq ayat \d+/)).toBeVisible();
   await page.getByRole("button", { name: "Lanjutkan" }).click();
   await expect(page.locator("#s-114")).toBeInViewport();

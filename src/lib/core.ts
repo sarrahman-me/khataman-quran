@@ -63,10 +63,27 @@ export function gelar(gender: Gender): { almarhum: string; bin: string } {
   return gender === "P" ? { almarhum: "almarhumah", bin: "binti" } : { almarhum: "almarhum", bin: "bin" };
 }
 
+/**
+ * Rapikan huruf besar nama untuk tampilan: hanya jika seluruhnya huruf kecil (mis. "rahman bin lukman"),
+ * awal setiap kata dijadikan huruf besar. Nama yang sudah diketik dengan huruf besar dibiarkan apa adanya.
+ */
+export function rapikanNama(s: string): string {
+  if (!s || s !== s.toLowerCase()) return s;
+  return s
+    .split(" ")
+    .map((w, i) => (i > 0 && /^(bin|binti)$/.test(w) ? w : w.replace(/(^|[-(])(\p{L})/gu, (_, a: string, b: string) => a + b.toUpperCase())))
+    .join(" ");
+}
+
+/** "Akmal bin Amirullah" (tanpa gelar almarhum) */
+export function namaDanBin(m: Pick<Meta, "nama" | "gender" | "binBinti">): string {
+  return `${rapikanNama(m.nama)}${m.binBinti ? ` ${gelar(m.gender).bin} ${rapikanNama(m.binBinti)}` : ""}`;
+}
+
 /** "almarhum Akmal bin Amirullah" */
 export function namaLengkap(m: Pick<Meta, "nama" | "gender" | "binBinti">): string {
   const g = gelar(m.gender);
-  return `${g.almarhum} ${m.nama}${m.binBinti ? ` ${g.bin} ${m.binBinti}` : ""}`;
+  return `${g.almarhum} ${rapikanNama(m.nama)}${m.binBinti ? ` ${g.bin} ${rapikanNama(m.binBinti)}` : ""}`;
 }
 
 export function rekap(

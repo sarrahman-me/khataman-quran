@@ -3,11 +3,13 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { forget, recents, type Recent } from "@/lib/client";
 import { relTime } from "@/lib/format";
+import { rapikanNama } from "@/lib/core";
 import { IconNext, IconPlus, IconShield, Page } from "@/components/ui";
 import { ReadingLinks } from "@/components/ReadingLinks";
 
 export default function Home() {
   const [list, setList] = useState<Recent[] | null>(null);
+  const [edit, setEdit] = useState(false);
   useEffect(() => setList(recents()), []);
   const now = Date.now();
   return (
@@ -17,24 +19,34 @@ export default function Home() {
 
       {list && list.length > 0 && (
         <section aria-labelledby="terakhir" className="mt-6">
-          <h2 id="terakhir" className="font-serif text-xl font-semibold">Lanjutkan khataman</h2>
+          <div className="flex items-center justify-between gap-2">
+            <h2 id="terakhir" className="font-serif text-xl font-semibold">Lanjutkan khataman</h2>
+            <button className="btn-link text-[.95rem]" aria-pressed={edit} onClick={() => setEdit((x) => !x)}>{edit ? "Selesai" : "Atur"}</button>
+          </div>
           <ul className="mt-2 overflow-hidden rounded-[18px] border border-line bg-surface">
             {list.map((r) => (
-              <li key={r.id} className="flex items-center gap-1 border-b border-line pr-1 last:border-b-0">
-                <Link className="flex min-h-16 flex-1 items-center gap-3 px-4 py-2 hover:bg-green-soft" href={r.admin ? `/k/${r.id}/admin#${r.admin}` : `/k/${r.id}`}>
+              <li key={r.id} className="flex items-center border-b border-line last:border-b-0">
+                <Link className="flex min-h-[4.5rem] min-w-0 flex-1 items-center gap-3 py-3 pl-4 pr-2 hover:bg-green-soft" href={r.admin ? `/k/${r.id}/admin#${r.admin}` : `/k/${r.id}`}>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate font-bold">{r.nama}</span>
-                    <span className="hint flex items-center gap-1">
-                      {r.admin && <><IconShield size={16} className="text-gold" /> Admin · </>}dibuka {relTime(r.at, now)}
+                    <span className="line-clamp-2 font-bold leading-snug">{r.judul ?? rapikanNama(r.nama)}</span>
+                    <span className="hint mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+                      {r.admin && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-gold-soft px-2 py-0.5 text-[.8rem] font-bold text-gold">
+                          <IconShield size={14} /> Admin
+                        </span>
+                      )}
+                      <span>Dibuka {relTime(r.at, now)}</span>
                     </span>
                   </span>
-                  <IconNext className="text-muted" />
+                  {!edit && <IconNext className="shrink-0 text-muted" />}
                 </Link>
-                <button className="btn btn-ghost btn-sm !px-3 text-sm text-muted" aria-label={`Hapus ${r.nama} dari daftar di HP ini`} onClick={() => { forget(r.id); setList(recents()); }}>Hapus</button>
+                {edit && (
+                  <button className="btn btn-danger btn-sm mr-3 !px-3 text-sm" aria-label={`Hapus ${r.judul ?? r.nama} dari daftar di HP ini`} onClick={() => { forget(r.id); const next = recents(); setList(next); if (next.length === 0) setEdit(false); }}>Hapus</button>
+                )}
               </li>
             ))}
           </ul>
-          <p className="hint mt-2">Daftar ini hanya ada di HP ini. “Hapus” hanya menghapus dari daftar, khatamannya tetap ada.</p>
+          {edit && <p className="hint mt-2">“Hapus” hanya menghapus dari daftar di HP ini. Khatamannya tetap ada dan link-nya tetap bisa dibuka.</p>}
         </section>
       )}
 

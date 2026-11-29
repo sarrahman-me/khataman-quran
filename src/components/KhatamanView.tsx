@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { JUZ_COUNT, gelar, juzStatus, namaLengkap, pesanBagikan, rekap, summarize, isKhatam, type PublicView } from "@/lib/core";
+import { JUZ_COUNT, gelar, juzStatus, namaDanBin, namaLengkap, rapikanNama, pesanBagikan, rekap, summarize, isKhatam, type PublicView } from "@/lib/core";
 import { forget, getName, setName as saveName, storageWorks, store } from "@/lib/client";
 import type { ApiResult } from "@/lib/client";
 import { fmtDate, juzRingkas, relTime, targetText } from "@/lib/format";
@@ -27,7 +27,7 @@ export function useNow(ms = 30000) {
 }
 
 export function cleanName(n: string) {
-  return n.replace(/\s+/g, " ").trim().slice(0, 40);
+  return rapikanNama(n.replace(/\s+/g, " ").trim().slice(0, 40));
 }
 
 export function KhatamanView({ id, adminMode = false }: { id: string; adminMode?: boolean }) {
@@ -105,9 +105,12 @@ export function KhatamanView({ id, adminMode = false }: { id: string; adminMode?
       {warnStorage && <div className="mb-3"><Notice tone="warn">HP ini tidak bisa mengingat nama Anda (mungkin mode penyamaran). Juz yang Anda ambil bisa tidak dikenali lagi setelah halaman ditutup.</Notice></div>}
 
       {isAdmin && admin && (
-        <a href="#admin" className="mb-3 flex min-h-12 items-center gap-2 rounded-xl border-2 border-dashed border-gold px-3 py-2 text-sm font-bold text-gold">
-          <IconShield /> <span className="flex-1">Anda membuka sebagai admin</span> <span className="underline underline-offset-2">Pengaturan ↓</span>
-        </a>
+        <div className="mb-3 flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-soft px-3 py-1.5 text-sm font-bold text-gold">
+            <IconShield size={16} /> Mode admin
+          </span>
+          <a href="#admin" className="btn-link inline-flex !min-h-11 items-center text-sm">Pengaturan admin ↓</a>
+        </div>
       )}
       {adminMode && view && !isAdmin && (
         <div className="mb-3"><Notice tone="warn">Link admin ini tidak lengkap atau salah, jadi Anda melihat halaman sebagai peserta biasa.</Notice></div>
@@ -115,8 +118,8 @@ export function KhatamanView({ id, adminMode = false }: { id: string; adminMode?
 
       {/* Kepala halaman */}
       <header>
-        <p className="hint">Khataman Al-Qur&apos;an untuk</p>
-        <h1 className="font-serif text-[1.75rem] font-semibold leading-tight">{namaLengkap(m)}</h1>
+        <p className="hint">Khataman Al-Qur&apos;an untuk {g.almarhum}</p>
+        <h1 className="font-serif text-[1.75rem] font-semibold leading-tight" aria-label={namaLengkap(m)}>{namaDanBin(m)}</h1>
         <ul className="hint mt-1 flex flex-wrap gap-x-3 gap-y-0.5">
           {m.wafat && <li>Wafat {fmtDate(m.wafat)}</li>}
           {m.target && !khatam && <li>Target {targetText(m.target)}</li>}
@@ -139,9 +142,9 @@ export function KhatamanView({ id, adminMode = false }: { id: string; adminMode?
                 <li key={n} className="py-3 first:pt-1 last:pb-0">
                   <p className="font-serif text-xl font-semibold">Juz {n}</p>
                   <p className="hint">{juzRingkas(n)}</p>
-                  <div className="mt-3 grid grid-cols-2 gap-2">
-                    <Link className="btn btn-primary" href={`/k/${id}/juz/${n}`}>Baca</Link>
-                    <button className="btn" onClick={() => setSel(n)}>Tandai selesai</button>
+                  <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                    <Link className="btn btn-primary" href={`/k/${id}/juz/${n}`}>Lanjut baca Juz {n}</Link>
+                    <button className="btn" onClick={() => setSel(n)}><IconDone /> Tandai selesai</button>
                   </div>
                 </li>
               ))}
@@ -166,7 +169,8 @@ export function KhatamanView({ id, adminMode = false }: { id: string; adminMode?
             <button className="btn btn-primary btn-lg mt-3 w-full" onClick={() => setSel(firstEmpty)}>
               Ambil Juz {firstEmpty}
             </button>
-            <p className="hint mt-2 text-center">{juzRingkas(firstEmpty)} · atau pilih nomor lain di daftar bawah</p>
+            <p className="hint mt-2 text-center">Isi: {juzRingkas(firstEmpty)}</p>
+            <p className="text-center"><a href="#semuajuz" className="btn-link text-[.95rem]">atau pilih juz lain di daftar ↓</a></p>
           </section>
         )}
 
@@ -578,7 +582,7 @@ function StatusLine({ st, e }: { st: "available" | "reading" | "done"; e?: Publi
       {st === "done" ? <IconDone className="mt-0.5 shrink-0 text-green" /> : st === "reading" ? <IconReading className="mt-0.5 shrink-0 text-gold" /> : <IconAvailable className="mt-0.5 shrink-0 text-muted" />}
       <div>
         <p className="font-bold">
-          {st === "available" && "Belum ada yang mengambil juz ini."}
+          {st === "available" && "Belum ada yang mengambil."}
           {st === "reading" && (e?.mine ? "Sedang Anda baca." : `Sedang dibaca oleh ${e?.name}.`)}
           {st === "done" && (e?.mine ? "Alhamdulillah, sudah Anda selesaikan." : `Sudah selesai dibaca oleh ${e?.name}.`)}
         </p>

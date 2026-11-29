@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { getStore } from "@/lib/store";
-import { gelar } from "@/lib/core";
+import { gelar, rapikanNama } from "@/lib/core";
 import { validId } from "@/lib/service";
 import { KhatamanOg, OG_SIZE, UmumOg, ogFonts } from "@/lib/og";
 
@@ -21,7 +21,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
   }
   const g = m ? gelar(m.gender) : null;
   return new ImageResponse(
-    m && g ? <KhatamanOg gelar={g.almarhum} nama={m.nama} binLine={m.binBinti ? `${g.bin} ${m.binBinti}` : undefined} /> : <UmumOg />,
+    m && g ? <KhatamanOg gelar={g.almarhum} nama={rapikanNama(m.nama)} binLine={m.binBinti ? `${g.bin} ${rapikanNama(m.binBinti)}` : undefined} /> : <UmumOg />,
     { ...size, fonts: ogFonts },
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { PublicView } from "@/lib/core";
+import { namaLengkap, type PublicView } from "@/lib/core";
 import { act, adminTokenFromHash, fetchView, remember, type ApiResult } from "@/lib/client";
 
 export type LoadState = "loading" | "ready" | "notfound" | "offline" | "error";
@@ -27,7 +27,7 @@ export function useKhataman(id: string, wantAdmin = false) {
       setState("ready");
       setOffline(false);
       setUpdatedAt(Date.now());
-      remember({ id, nama: v.meta.nama, admin: v.isAdmin && token ? token : undefined, at: Date.now() });
+      remember({ id, nama: v.meta.nama, judul: namaLengkap(v.meta), admin: v.isAdmin && token ? token : undefined, at: Date.now() });
     },
     [id],
   );

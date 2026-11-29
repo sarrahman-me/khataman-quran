@@ -59,7 +59,7 @@ export const storageWorks = (): boolean => {
 export const getName = () => store.get("kk:name") ?? "";
 export const setName = (n: string) => store.set("kk:name", n);
 
-export type Recent = { id: string; nama: string; admin?: string; at: number };
+export type Recent = { id: string; nama: string; judul?: string; admin?: string; at: number };
 export function recents(): Recent[] {
   try {
     return JSON.parse(store.get("kk:recent") ?? "[]") as Recent[];
