@@ -362,8 +362,9 @@ function JuzSheet({
             )}
 
             {isAdmin && (
-              <div className="rounded-xl border-2 border-dashed border-line p-3 space-y-2">
-                <p className="font-bold">Bantuan admin</p>
+              <details className="rounded-xl border-2 border-dashed border-line p-3">
+                <summary className="min-h-12 cursor-pointer py-2 font-bold">Bantuan admin</summary>
+                <div className="space-y-2 pt-2">
                 {st === "available" && (
                   <>
                     <label htmlFor="px" className="label">Atas nama</label>
@@ -381,7 +382,8 @@ function JuzSheet({
                 {st !== "available" && !e?.mine && (
                   <button className="btn btn-danger w-full" disabled={busy} onClick={() => setConfirm("batal")}>Lepas juz ini</button>
                 )}
-              </div>
+                </div>
+              </details>
             )}
             <button className="btn btn-quiet w-full" onClick={onClose}>Tutup</button>
           </>
