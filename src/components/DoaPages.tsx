@@ -26,8 +26,8 @@ export function DoaJenazahPage() {
       {!data && !error && <p role="status" className="py-8 text-center">Memuat doa…</p>}
       <div className="mt-4 space-y-4">
         {data?.jenazah.map((d) => {
-          const text = g === "P" ? d.perempuan : d;
-          if (g === "P" && d.hanyaLakiLaki && !text)
+          const text = g === "P" && d.perempuan ? d.perempuan : d.hanyaLakiLaki && g === "P" ? null : d;
+          if (!text)
             return (
               <article key={d.id} className="card p-4">
                 <h3 className="font-serif text-lg font-semibold">{d.judul}</h3>
@@ -36,7 +36,7 @@ export function DoaJenazahPage() {
             );
           return (
             <div key={d.id}>
-              <DoaBlock doa={text!} title={d.judul} />
+              <DoaBlock doa={text} title={d.judul} />
               {d.rujukan && (
                 <details className="card mt-2 p-3">
                   <summary className="min-h-12 cursor-pointer py-2 font-bold">Rujukan dan keterangan</summary>

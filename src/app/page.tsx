@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { forget, recents, type Recent } from "@/lib/client";
 import { Page } from "@/components/ui";
+import { TahlilLink } from "@/components/TahlilLink";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 export default function Home() {
@@ -44,7 +45,7 @@ export default function Home() {
 
       <nav aria-label="Bacaan" className="mt-6 grid gap-2">
         <Link className="btn btn-quiet" href="/yasin">Baca Surah Yasin</Link>
-        <Link className="btn btn-quiet" href="/tahlil">Tahlil</Link>
+        <TahlilLink />
         <Link className="btn btn-quiet" href="/doa">Doa untuk almarhum/almarhumah</Link>
       </nav>
       <div className="mt-6"><ThemeToggle /></div>

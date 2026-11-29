@@ -7,6 +7,7 @@ import { IconAvailable, IconDone, IconReading, Notice, Page, Sheet, copyText } f
 import { useKhataman } from "./useKhataman";
 import { AdminPanel } from "./AdminPanel";
 import { DoaKhatam } from "./DoaKhatam";
+import { TahlilLink } from "./TahlilLink";
 
 type Toast = { text: string; undo?: () => Promise<void> } | null;
 
@@ -169,7 +170,7 @@ export function KhatamanView({ id, adminMode = false }: { id: string; adminMode?
 
       <nav aria-label="Bacaan lain" className="mt-4 grid gap-2">
         <Link className="btn btn-quiet" href="/yasin">Baca Surah Yasin</Link>
-        <Link className="btn btn-quiet" href="/tahlil">Tahlil</Link>
+        <TahlilLink />
         <Link className="btn btn-quiet" href="/doa">Doa untuk almarhum/almarhumah</Link>
       </nav>
 
