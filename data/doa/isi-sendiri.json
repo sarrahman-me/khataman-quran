@@ -1,0 +1,19 @@
+{
+  "_petunjuk": "Isi sendiri teks yang Anda percaya (mis. dari buku tahlil keluarga). Jangan diketik dari ingatan. Isi 'sumber' dengan buku/halaman, lalu setelah dicek ustaz ubah diverifikasi menjadi true dan isi diverifikasiOleh. Kosongkan 'arab' = halaman menampilkan 'belum tersedia'. Setelah mengubah berkas ini jalankan: npm run data:doa:build",
+  "tahlil": {
+    "judul": "Tahlil",
+    "bagian": [
+      { "judul": "", "arab": "", "latin": "", "arti": "", "sumber": "", "diverifikasi": false, "diverifikasiOleh": "" }
+    ]
+  },
+  "doaKhatam": {
+    "judul": "Doa Khatam Al-Qur'an",
+    "lakiLaki": { "arab": "", "latin": "", "arti": "", "sumber": "", "diverifikasi": false, "diverifikasiOleh": "" },
+    "perempuan": { "arab": "", "latin": "", "arti": "", "sumber": "", "diverifikasi": false, "diverifikasiOleh": "" }
+  },
+  "versiPerempuan": {
+    "_petunjuk": "Kunci = id doa dari equran.id (30 dan 33 memakai 'lahu', lafal laki-laki). Isi versi perempuan dari sumber terpercaya; jangan mengubah dhamir sendiri.",
+    "30": { "arab": "", "latin": "", "arti": "", "sumber": "", "diverifikasi": false, "diverifikasiOleh": "" },
+    "33": { "arab": "", "latin": "", "arti": "", "sumber": "", "diverifikasi": false, "diverifikasiOleh": "" }
+  }
+}
