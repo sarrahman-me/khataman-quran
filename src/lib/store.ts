@@ -147,12 +147,24 @@ export class FileStore implements Store {
   }
 }
 
+/** Mencari kredensial Upstash, termasuk yang diberi awalan (mis. STORAGE_KV_REST_API_URL) saat dipasang dari Vercel. */
+function redisEnv(): { url?: string; token?: string } {
+  const env = process.env;
+  const find = (suffixes: string[]) => {
+    const key = Object.keys(env).find((k) => suffixes.some((x) => k === x || k.endsWith("_" + x)) && env[k]);
+    return key ? env[key] : undefined;
+  };
+  return {
+    url: find(["UPSTASH_REDIS_REST_URL", "KV_REST_API_URL"]),
+    token: find(["UPSTASH_REDIS_REST_TOKEN", "KV_REST_API_TOKEN"]),
+  };
+}
+
 const g = globalThis as unknown as { __store?: Store };
 
 export function getStore(): Store {
   if (g.__store) return g.__store;
-  const url = process.env.UPSTASH_REDIS_REST_URL ?? process.env.KV_REST_API_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN ?? process.env.KV_REST_API_TOKEN;
+  const { url, token } = redisEnv();
   if (url && token) g.__store = new RedisStore(new Redis({ url, token }));
   else if (process.env.NODE_ENV === "production" && !process.env.KK_ALLOW_FILE_STORE)
     throw new Error("Penyimpanan belum dipasang. Tambahkan Upstash Redis dari Vercel Marketplace (lihat README).");
