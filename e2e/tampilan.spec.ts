@@ -35,7 +35,8 @@ test("pengaturan bacaan tersimpan dan berlaku di Yasin dan doa", async ({ page }
   await page.getByRole("switch", { name: /Tulisan latin/ }).click();
   await page.getByRole("dialog").getByText("Tutup", { exact: true }).click();
   await page.goto("/yasin");
-  await expect(page.getByText("Yā sīn.")).toHaveCount(0);
+  await expect(page.getByText("Yā Sīn.").first()).toBeVisible(); // arti tetap tampil
+  await expect(page.getByText("Yā sīn.", { exact: true })).toHaveCount(0); // latin tersembunyi
   await page.goto("/doa");
   await expect(page.getByRole("group", { name: "Doa ini untuk" })).toBeVisible();
   await page.getByText("Almarhumah (perempuan)").click();
