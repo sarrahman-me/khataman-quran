@@ -11,7 +11,10 @@ npm install
 npm run dev        # http://localhost:3000
 npm test           # test data Al-Qur'an + logika khataman
 npm run typecheck
+npm run e2e        # alur lengkap di ukuran HP (memakai Google Chrome yang terpasang)
 ```
+
+Jika server dev sudah berjalan di port lain: `E2E_URL=http://localhost:3100 npm run e2e`. Screenshot hasil test ada di `test-results/`.
 
 Secara lokal, data disimpan di `.data/dev-store.json` (tidak perlu akun apa pun). Berkas ini tidak masuk git.
 
@@ -65,4 +68,4 @@ Tanpa kode keluarga: siapa pun yang punya alamat situs bisa membuat khataman, ja
 
 ## Belum dibuat (sengaja)
 
-Akun/login, notifikasi WhatsApp otomatis, mode offline penuh (PWA), E2E Playwright. Bacaan yang sudah dibuka biasanya tetap tersimpan di cache peramban, tetapi tidak dijamin offline.
+Akun/login, notifikasi WhatsApp otomatis, mode offline penuh (PWA). Aplikasi bisa ditambahkan ke layar utama HP (ada manifest dan ikon), tetapi tetap butuh internet. Bacaan yang sudah dibuka biasanya tetap tersimpan di cache peramban, tetapi tidak dijamin offline.

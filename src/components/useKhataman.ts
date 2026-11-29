@@ -10,6 +10,7 @@ export function useKhataman(id: string, wantAdmin = false) {
   const [view, setView] = useState<PublicView | null>(null);
   const [state, setState] = useState<LoadState>("loading");
   const [offline, setOffline] = useState(false);
+  const [updatedAt, setUpdatedAt] = useState(0);
   // undefined = belum dibaca dari URL; "" = tidak ada token
   const [admin, setAdmin] = useState<string | undefined>(undefined);
   const rev = useRef<number | undefined>(undefined);
@@ -25,6 +26,7 @@ export function useKhataman(id: string, wantAdmin = false) {
       setView(v);
       setState("ready");
       setOffline(false);
+      setUpdatedAt(Date.now());
       remember({ id, nama: v.meta.nama, admin: v.isAdmin && token ? token : undefined, at: Date.now() });
     },
     [id],
@@ -35,7 +37,10 @@ export function useKhataman(id: string, wantAdmin = false) {
     const r = await fetchView(id, rev.current, admin || undefined);
     if (r.ok) {
       if (!r.unchanged) apply(r.view, admin);
-      else setOffline(false);
+      else {
+        setOffline(false);
+        setUpdatedAt(Date.now());
+      }
       return;
     }
     if (r.kind === "network") {
@@ -79,5 +84,5 @@ export function useKhataman(id: string, wantAdmin = false) {
     [id, admin, apply],
   );
 
-  return { view, state, offline, admin: admin || undefined, refresh, perform };
+  return { view, state, offline, updatedAt, admin: admin || undefined, refresh, perform };
 }

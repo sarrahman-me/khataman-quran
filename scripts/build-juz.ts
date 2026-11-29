@@ -69,6 +69,15 @@ await writeFile(
   new URL("surat.json", out),
   JSON.stringify(surat.map((s) => ({ nomor: s.nomor, nama: s.nama, namaLatin: s.namaLatin, arti: s.arti, jumlahAyat: s.jumlahAyat }))),
 );
+// Indeks ringan isi tiap juz (nama surah + rentang ayat) untuk tampilan daftar. Dibangkitkan, bukan diketik.
+const index = Array.from({ length: 30 }, (_, i) => ({
+  juz: i + 1,
+  isi: rangesFor(i).map((r) => ({ surah: r.surah, namaLatin: surat[r.surah - 1]!.namaLatin, from: r.from, to: r.to })),
+}));
+await writeFile(
+  new URL("../src/lib/juz-index.generated.ts", import.meta.url),
+  `// DIBANGKITKAN oleh scripts/build-juz.ts — jangan diubah manual.\nexport const JUZ_INDEX = ${JSON.stringify(index)} as const;\n`,
+);
 const y = surat[35]!;
 await writeFile(
   new URL("surat/036.json", out),

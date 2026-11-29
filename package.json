@@ -12,7 +12,8 @@
     "data:fetch": "node --experimental-strip-types scripts/fetch-quran.ts",
     "data:build": "node --experimental-strip-types scripts/build-juz.ts",
     "data:doa": "node --experimental-strip-types scripts/fetch-doa.ts && node --experimental-strip-types scripts/build-doa.ts",
-    "data:doa:build": "node --experimental-strip-types scripts/build-doa.ts"
+    "data:doa:build": "node --experimental-strip-types scripts/build-doa.ts",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@fontsource/amiri-quran": "^5.3.0",

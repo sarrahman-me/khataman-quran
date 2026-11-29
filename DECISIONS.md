@@ -14,3 +14,7 @@ Keputusan kecil yang saya ambil sendiri. Keputusan besar ada di `PLAN.md` dan me
 | 2026-11-29 | Lafal "lahu" (doa id 30, 33) tidak ditampilkan ke almarhumah sampai versi perempuan diisi | Dhamir tidak boleh diubah otomatis |
 | 2026-11-29 | Mode offline/PWA dan Playwright E2E ditunda | Di luar versi ringan; bisa ditambah |
 | 2026-11-29 | Kode keluarga dihapus atas permintaan | Siapa pun yang punya alamat situs dianggap keluarga; tetap ada pembatasan jumlah pembuatan per IP |
+| 2026-11-29 | Perombakan UI/UX: ajakan utama sesuai keadaan (ikut membaca / juz saya / khatam), grid juz 3 kolom, nama diminta saat mengambil juz | Pengguna utama membuka link dari grup di HP; satu langkah jelas di tiap keadaan |
+| 2026-11-29 | Pembaca: bar atas lengket + pengaturan "Aa", bar bawah "Tandai selesai", tawaran lanjut dari ayat terakhir | Tombol selesai sebelumnya hanya ada di akhir juz (±20 halaman) |
+| 2026-11-29 | Indeks isi juz (`src/lib/juz-index.generated.ts`) dibangkitkan oleh `scripts/build-juz.ts` | Menampilkan "Al-Baqarah 142–252" tanpa mengetik data manual |
+| 2026-11-29 | E2E Playwright memakai Chrome terpasang (`channel: "chrome"`) | Tidak perlu mengunduh browser Playwright |
