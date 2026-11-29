@@ -8,7 +8,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: { default: "Khataman Keluarga", template: "%s · Khataman Keluarga" },
-  description: "Tempat keluarga membagi dan menandai bacaan 30 juz.",
+  description: "Bagi 30 juz Al-Qur'an untuk keluarga yang berpulang. Satu link untuk semua, tanpa daftar yang dikirim berulang-ulang di grup.",
+  openGraph: { siteName: "Khataman Keluarga", locale: "id_ID", type: "website" },
   robots: { index: false, follow: false },
   appleWebApp: { capable: true, title: "Khataman", statusBarStyle: "default" },
   formatDetection: { telephone: false },
