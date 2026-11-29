@@ -13,3 +13,4 @@ Keputusan kecil yang saya ambil sendiri. Keputusan besar ada di `PLAN.md` dan me
 | 2026-11-29 | Doa jenazah tampil dengan label "Belum diperiksa ustaz keluarga" (bukan disembunyikan) | Atas pertimbangan kemudahan; teks tetap dari sumber tercatat dan field `diverifikasi` ada |
 | 2026-11-29 | Lafal "lahu" (doa id 30, 33) tidak ditampilkan ke almarhumah sampai versi perempuan diisi | Dhamir tidak boleh diubah otomatis |
 | 2026-11-29 | Mode offline/PWA dan Playwright E2E ditunda | Di luar versi ringan; bisa ditambah |
+| 2026-11-29 | Kode keluarga dihapus atas permintaan | Siapa pun yang punya alamat situs dianggap keluarga; tetap ada pembatasan jumlah pembuatan per IP |

@@ -7,11 +7,11 @@ let store: FileStore;
 let id: string;
 let adminToken: string;
 const dev = (n: number) => `device-${String(n).padStart(20, "0")}`;
-const base = { kode: "kode-uji", nama: "Akmal Sanjaya", gender: "L", binBinti: "Amirullah" };
+const base = { nama: "Akmal Sanjaya", gender: "L", binBinti: "Amirullah" };
 
 beforeEach(async () => {
   store = new FileStore(false);
-  const r = await createKhataman(base, "kode-uji", store);
+  const r = await createKhataman(base, store);
   if (!r.ok) throw new Error(r.message);
   id = r.id;
   adminToken = r.adminToken;
@@ -35,10 +35,8 @@ describe("logika status juz dan rekap", () => {
 });
 
 describe("membuat khataman", () => {
-  it("menolak kode keluarga salah dan tanpa nama", async () => {
-    expect((await createKhataman({ ...base, kode: "salah" }, "kode-uji", store)).ok).toBe(false);
-    expect((await createKhataman({ ...base, nama: "  " }, "kode-uji", store)).ok).toBe(false);
-    expect((await createKhataman(base, undefined, store)).ok).toBe(false);
+  it("menolak pembuatan tanpa nama", async () => {
+    expect((await createKhataman({ ...base, nama: "  " }, store)).ok).toBe(false);
   });
   it("tidak membocorkan token admin di tampilan publik", async () => {
     const v = await getView(id, dev(1), undefined, store);

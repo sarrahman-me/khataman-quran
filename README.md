@@ -2,7 +2,7 @@
 
 Aplikasi web kecil untuk keluarga: satu link dibagikan sekali, semua orang memilih juz, membaca, dan menandai selesai di sana. Pengganti daftar juz yang dikirim berulang-ulang di grup WhatsApp.
 
-Fitur: membuat khataman (dilindungi kode keluarga), link peserta dan link admin, ambil/selesai/batal juz (dengan konfirmasi dan urungkan), pembaruan otomatis tiap 12 detik, rekap ✅ ⏳ ⬜ untuk WhatsApp, pembaca juz (Arab, latin, arti, ukuran huruf, mode gelap, posisi terakhir dibaca), Yasin dengan audio opsional, doa untuk almarhum/almarhumah, tahlil dan doa khatam (diisi sendiri), putaran berikutnya setelah 30 juz selesai.
+Fitur: membuat khataman, link peserta dan link admin, ambil/selesai/batal juz (dengan konfirmasi dan urungkan), pembaruan otomatis tiap 12 detik, rekap ✅ ⏳ ⬜ untuk WhatsApp, pembaca juz (Arab, latin, arti, ukuran huruf, mode gelap, posisi terakhir dibaca), Yasin dengan audio opsional, doa untuk almarhum/almarhumah, tahlil dan doa khatam (diisi sendiri), putaran berikutnya setelah 30 juz selesai.
 
 ## Menjalankan di komputer sendiri
 
@@ -13,21 +13,14 @@ npm test           # test data Al-Qur'an + logika khataman
 npm run typecheck
 ```
 
-Buat berkas `.env.local` berisi kode keluarga untuk percobaan:
-
-```
-FAMILY_CODE=kode-percobaan
-```
-
 Secara lokal, data disimpan di `.data/dev-store.json` (tidak perlu akun apa pun). Berkas ini tidak masuk git.
 
 ## Deploy ke Vercel (belum dilakukan)
 
 1. Push folder ini ke GitHub, lalu "Add New Project" di Vercel dan pilih repo ini (preset Next.js, tanpa pengaturan lain).
 2. Di Vercel: **Storage → Marketplace → Upstash Redis** → pasang ke project. Vercel otomatis menambahkan `KV_REST_API_URL` dan `KV_REST_API_TOKEN`. (Vercel sendiri tidak punya database; Upstash dipasang dari dalam dashboard Vercel, paket gratis cukup untuk keluarga.)
-3. Di **Settings → Environment Variables** tambahkan `FAMILY_CODE` (kode rahasia keluarga, ganti kapan saja lalu redeploy).
-4. Deploy. Tanpa langkah 2 aplikasi menolak jalan di produksi (supaya data tidak hilang diam-diam).
-5. Buka alamat Vercel di HP, buat satu khataman percobaan, coba ambil juz dari dua HP.
+3. Deploy. Tanpa langkah 2 aplikasi menolak jalan di produksi (supaya data tidak hilang diam-diam).
+4. Buka alamat Vercel di HP, buat satu khataman percobaan, coba ambil juz dari dua HP.
 
 ## Cara pakai
 
@@ -68,7 +61,7 @@ Catatan hak cipta: syarat layanan EQuran.id menyebut terjemahan dan audio dilind
 
 ## Keamanan dan privasi
 
-Kode link 16 karakter acak; token admin 256 bit dan hanya hash-nya yang disimpan; pembatasan jumlah permintaan per IP (IP disimpan hanya sebagai hash berumur pendek); validasi dan batas panjang input di server; `noindex` dan `robots.txt`; tanpa pelacak pihak ketiga; font di-host sendiri. Klaim juz memakai `HSETNX` Redis sehingga dua orang tidak mungkin mengambil juz yang sama.
+Tanpa kode keluarga: siapa pun yang punya alamat situs bisa membuat khataman, jadi jangan sebarkan alamat situs di luar keluarga (pembuatan dibatasi 10 kali per 10 menit per IP). Kode link 16 karakter acak; token admin 256 bit dan hanya hash-nya yang disimpan; pembatasan jumlah permintaan per IP (IP disimpan hanya sebagai hash berumur pendek); validasi dan batas panjang input di server; `noindex` dan `robots.txt`; tanpa pelacak pihak ketiga; font di-host sendiri. Klaim juz memakai `HSETNX` Redis sehingga dua orang tidak mungkin mengambil juz yang sama.
 
 ## Belum dibuat (sengaja)
 

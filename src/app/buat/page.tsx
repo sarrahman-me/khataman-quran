@@ -6,7 +6,7 @@ import { pesanBagikan } from "@/lib/core";
 import { Notice, Page, copyText } from "@/components/ui";
 
 export default function Buat() {
-  const [f, setF] = useState({ kode: "", nama: "", gender: "L" as "L" | "P", binBinti: "", wafat: "", target: "", catatan: "" });
+  const [f, setF] = useState({ nama: "", gender: "L" as "L" | "P", binBinti: "", wafat: "", target: "", catatan: "" });
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [res, setRes] = useState<{ id: string; adminToken: string } | null>(null);
@@ -57,11 +57,6 @@ export default function Buat() {
         }}
       >
         <div>
-          <label className="label" htmlFor="kode">Kode keluarga</label>
-          <p className="hint mb-1">Kode rahasia agar hanya keluarga yang bisa membuat khataman.</p>
-          <input id="kode" className="field" type="password" autoComplete="off" value={f.kode} onChange={set("kode")} required />
-        </div>
-        <div>
           <label className="label" htmlFor="nama">Nama almarhum/almarhumah</label>
           <input id="nama" className="field" value={f.nama} onChange={set("nama")} maxLength={60} required />
         </div>
@@ -93,7 +88,7 @@ export default function Buat() {
           <textarea id="catatan" className="field" rows={3} maxLength={300} value={f.catatan} onChange={set("catatan")} />
         </div>
         {err && <Notice tone="error">{err}</Notice>}
-        <button className="btn btn-primary w-full" disabled={busy || !f.nama.trim() || !f.kode}>{busy ? "Membuat…" : "Buat khataman"}</button>
+        <button className="btn btn-primary w-full" disabled={busy || !f.nama.trim()}>{busy ? "Membuat…" : "Buat khataman"}</button>
       </form>
     </Page>
   );

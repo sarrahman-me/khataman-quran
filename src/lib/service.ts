@@ -32,11 +32,8 @@ const validDevice = (d: unknown): d is string => typeof d === "string" && d.leng
 
 export async function createKhataman(
   input: Record<string, unknown>,
-  familyCode: string | undefined,
   store: Store = getStore(),
 ): Promise<Ok<{ id: string; adminToken: string }> | Fail> {
-  if (!familyCode) return fail(503, "no_family_code", "Kode keluarga belum diatur di server.");
-  if (typeof input.kode !== "string" || !safeEq(input.kode.trim(), familyCode)) return fail(403, "bad_code", "Kode keluarga salah. Tanyakan ke anggota keluarga yang membuat aplikasi ini.");
   const nama = bersihkan(input.nama, LIMITS.nama);
   if (!nama) return fail(400, "nama", "Nama almarhum/almarhumah harus diisi.");
   const gender: Gender = input.gender === "P" ? "P" : "L";

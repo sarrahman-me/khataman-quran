@@ -5,10 +5,10 @@ Pengganti daftar juz di grup WhatsApp. Satu link dibagikan sekali; semua orang m
 ## Yang dipakai
 - **Next.js (TypeScript) di Vercel**: halaman + API dalam satu proyek.
 - **Penyimpanan**: Upstash Redis dari Vercel Marketplace (dipasang dari dashboard Vercel, tanpa akun lain). Vercel sendiri tidak punya database; ini pilihan terkecil. Lokal pakai penyimpanan memori/berkas, tanpa akun apa pun.
-- Tanpa login. Membuat khataman dilindungi **kode keluarga** (env var `FAMILY_CODE`).
+- Tanpa login. Tidak ada kode keluarga: siapa pun yang membuka alamat situs dianggap keluarga.
 
 ## Alur
-1. Anggota keluarga buka situs → "Buat khataman" → isi kode keluarga, nama almarhum/ah, bin/binti, dst.
+1. Anggota keluarga buka situs → "Buat khataman" → nama almarhum/ah, bin/binti, dst.
 2. Dapat **link peserta** (dibagikan ke grup sekali) dan **link admin** (disimpan sendiri).
 3. Peserta isi nama sekali → ketuk juz → Ambil → Baca → Selesai.
 4. 30 juz selesai → halaman doa khatam. Admin bisa buka putaran berikutnya.
