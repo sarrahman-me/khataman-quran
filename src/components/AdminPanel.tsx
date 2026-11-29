@@ -10,7 +10,7 @@ type PerformFn = (b: Record<string, unknown>) => Promise<ApiResult>;
 export function AdminPanel({ id, view, perform }: { id: string; view: PublicView; perform: PerformFn }) {
   const m = view.meta;
   const [open, setOpen] = useState(false);
-  const [f, setF] = useState({ nama: m.nama, gender: m.gender, binBinti: m.binBinti, wafat: m.wafat ?? "", target: m.target ?? "", catatan: m.catatan ?? "" });
+  const [f, setF] = useState({ nama: m.nama, gender: m.gender, binBinti: m.binBinti, wafat: m.wafat ?? "", target: m.target ?? "" });
   const [msg, setMsg] = useState<{ tone: "info" | "error"; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [confirmArsip, setConfirmArsip] = useState(false);
@@ -74,10 +74,6 @@ export function AdminPanel({ id, view, perform }: { id: string; view: PublicView
           <div>
             <label className="label" htmlFor="e-target">Target selesai (boleh kosong)</label>
             <input id="e-target" type="date" className="field" value={f.target} onChange={(e) => setF({ ...f, target: e.target.value })} />
-          </div>
-          <div>
-            <label className="label" htmlFor="e-cat">Catatan (boleh kosong)</label>
-            <textarea id="e-cat" className="field" rows={3} maxLength={300} value={f.catatan} onChange={(e) => setF({ ...f, catatan: e.target.value })} />
           </div>
           <button className="btn btn-primary w-full" disabled={busy || !f.nama.trim()}>{busy ? "Menyimpan…" : "Simpan perubahan"}</button>
         </form>

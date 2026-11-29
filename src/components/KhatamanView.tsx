@@ -90,7 +90,6 @@ export function KhatamanView({ id, adminMode = false }: { id: string; adminMode?
         {m.round > 1 && <>Putaran ke-{m.round}. </>}
         {m.status === "closed" && <strong>Khataman ditutup.</strong>}
       </p>
-      {m.catatan && <p className="card mt-3 p-3">{m.catatan}</p>}
 
       <section aria-label="Ringkasan" className="mt-5">
         <div className="grid grid-cols-3 gap-2 text-center">

@@ -5,8 +5,13 @@ import { createKhataman, remember } from "@/lib/client";
 import { pesanBagikan } from "@/lib/core";
 import { Notice, Page, copyText } from "@/components/ui";
 
+function today(): string {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
 export default function Buat() {
-  const [f, setF] = useState({ nama: "", gender: "L" as "L" | "P", binBinti: "", wafat: "", target: "", catatan: "" });
+  const [f, setF] = useState({ nama: "", gender: "L" as "L" | "P", binBinti: "", wafat: today(), target: "" });
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [res, setRes] = useState<{ id: string; adminToken: string } | null>(null);
@@ -82,10 +87,6 @@ export default function Buat() {
         <div>
           <label className="label" htmlFor="target">Target selesai (boleh kosong)</label>
           <input id="target" type="date" className="field" value={f.target} onChange={set("target")} />
-        </div>
-        <div>
-          <label className="label" htmlFor="catatan">Catatan (boleh kosong)</label>
-          <textarea id="catatan" className="field" rows={3} maxLength={300} value={f.catatan} onChange={set("catatan")} />
         </div>
         {err && <Notice tone="error">{err}</Notice>}
         <button className="btn btn-primary w-full" disabled={busy || !f.nama.trim()}>{busy ? "Membuat…" : "Buat khataman"}</button>

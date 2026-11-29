@@ -47,7 +47,6 @@ export async function createKhataman(
     id, nama, gender,
     binBinti: bersihkan(input.binBinti, LIMITS.binBinti),
     wafat: tgl(input.wafat), target: tgl(input.target),
-    catatan: bersihkan(input.catatan, LIMITS.catatan) || undefined,
     round: 1, status: "open", adminHash: sha(adminToken), createdAt: Date.now(),
   };
   if (!(await store.createMeta(meta))) return fail(500, "dup", "Gagal membuat khataman, coba lagi.");
@@ -204,7 +203,6 @@ export async function perform(
         ...meta, nama, gender: body.gender === "P" ? "P" : "L",
         binBinti: bersihkan(body.binBinti, LIMITS.binBinti),
         wafat: tgl(body.wafat), target: tgl(body.target),
-        catatan: bersihkan(body.catatan, LIMITS.catatan) || undefined,
       });
       return done();
     }
