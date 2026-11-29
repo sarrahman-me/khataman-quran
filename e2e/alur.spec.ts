@@ -6,17 +6,18 @@ async function hp(browser: Browser) {
   return { ctx, page: await ctx.newPage() };
 }
 
-test("alur lengkap: buat, ambil dari dua HP, baca, tandai selesai, urungkan", async ({ browser }) => {
+test("alur lengkap: buat, ambil dari dua HP, baca, tandai selesai, urungkan", async ({ browser, request }) => {
   const admin = await hp(browser);
   const a = admin.page;
 
   // Buat khataman
   await a.goto("/");
   await a.getByRole("link", { name: "Buat khataman baru" }).click();
+  await expect(a.getByRole("heading", { name: "Buat khataman baru" })).toBeVisible();
   await a.getByText("Almarhumah").first().click();
-  await a.getByLabel("Nama almarhumah").fill("Uji Coba");
+  await a.getByLabel("Nama almarhumah").fill("UJI Coba");
   await a.getByLabel("Binti").fill("Ayah Uji");
-  await expect(a.getByText("Khataman Al-Qur'an untuk almarhumah Uji Coba binti Ayah Uji")).toBeVisible();
+  await expect(a.getByText("Khataman Al-Qur'an untuk almarhumah UJI Coba binti Ayah Uji")).toBeVisible();
   await a.getByRole("button", { name: "Buat khataman" }).click();
   await expect(a.getByRole("heading", { name: "Khataman sudah dibuat" })).toBeVisible();
   const adminHref = await a.getByRole("link", { name: "Buka halaman khataman" }).getAttribute("href");
@@ -27,7 +28,7 @@ test("alur lengkap: buat, ambil dari dua HP, baca, tandai selesai, urungkan", as
   const peserta = await hp(browser);
   const p = peserta.page;
   await p.goto(`/k/${id}`);
-  await expect(p.getByRole("heading", { name: "almarhumah Uji Coba binti Ayah Uji" })).toBeVisible();
+  await expect(p.getByRole("heading", { name: "almarhumah UJI Coba binti Ayah Uji" })).toBeVisible();
   await p.screenshot({ path: "test-results/02-peserta-awal.png", fullPage: true });
   await p.getByRole("button", { name: "Ambil Juz 1" }).click();
   const sheet = p.getByRole("dialog");
@@ -79,6 +80,9 @@ test("alur lengkap: buat, ambil dari dua HP, baca, tandai selesai, urungkan", as
 
   await admin.ctx.close();
   await peserta.ctx.close();
+  // Bersihkan: arsipkan khataman uji (aman bila dijalankan ke produksi)
+  const token = adminHref!.split("#")[1];
+  await request.post(`/api/khataman/${id}`, { data: { aksi: "arsip", adminToken: token, device: "z".repeat(32) } });
 });
 
 test("link salah menampilkan pesan yang jelas", async ({ page }) => {

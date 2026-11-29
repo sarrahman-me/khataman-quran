@@ -162,7 +162,8 @@ function FinishBar({ id, n, back }: { id: string; n: number; back: string }) {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
   const [doneSheet, setDoneSheet] = useState(false);
-  const [take, setTake] = useState(false);
+  // Nomor juz dikunci saat lembar dibuka, supaya tidak berganti setelah juz berhasil diambil.
+  const [take, setTake] = useState<number | null>(null);
   const [toast, setToast] = useState<ToastData>(null);
   const [name, setNameS] = useState("");
   useEffect(() => setNameS(getName()), []);
@@ -178,7 +179,7 @@ function FinishBar({ id, n, back }: { id: string; n: number; back: string }) {
     bar = (
       <div className="flex items-center gap-3">
         <p className="min-w-0 flex-1 text-[.95rem]"><strong>Juz {n} masih kosong.</strong> <span className="hint">Mau membacanya?</span></p>
-        <button className="btn btn-primary" onClick={() => setTake(true)}>Ambil juz ini</button>
+        <button className="btn btn-primary" onClick={() => setTake(n)}>Ambil juz ini</button>
       </div>
     );
   } else if (e?.mine && e.state === "reading") {
@@ -226,7 +227,7 @@ function FinishBar({ id, n, back }: { id: string; n: number; back: string }) {
             <p className="text-lg font-bold">Juz {n} sudah ditandai selesai. Jazakallahu khairan.</p>
             <p className="hint">{sum.done} dari 30 juz kini selesai.</p>
             <Link className="btn btn-primary btn-lg w-full" href={back}>Kembali ke daftar juz</Link>
-            {firstEmpty && open && <button className="btn w-full" onClick={() => { setDoneSheet(false); setTake(true); }}>Ambil juz lain (Juz {firstEmpty})</button>}
+            {firstEmpty && open && <button className="btn w-full" onClick={() => { setDoneSheet(false); setTake(firstEmpty); }}>Ambil juz lain (Juz {firstEmpty})</button>}
             <button className="btn-link text-[.95rem]" disabled={busy} onClick={async () => {
               setBusy(true);
               const r = await perform({ aksi: "urungSelesai", juz: n });
@@ -237,17 +238,17 @@ function FinishBar({ id, n, back }: { id: string; n: number; back: string }) {
         </Sheet>
       )}
 
-      {take && (
+      {take !== null && (
         <JuzSheet
           id={id}
-          n={!e ? n : (firstEmpty ?? n)}
+          n={take}
           view={view}
           name={name}
           isAdmin={false}
           inReaderOf={n}
           onName={(v) => { const c = cleanName(v); if (c) { saveName(c); setNameS(c); } return c; }}
           perform={perform}
-          onClose={() => setTake(false)}
+          onClose={() => setTake(null)}
           onToast={setToast}
         />
       )}

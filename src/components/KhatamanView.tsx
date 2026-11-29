@@ -177,7 +177,7 @@ export function KhatamanView({ id, adminMode = false }: { id: string; adminMode?
         {name && (
           <p className="hint flex flex-wrap items-center gap-x-2">
             <IconUser className="inline" /> Nama Anda: <strong className="text-ink">{name}</strong>
-            <button className="btn-link" onClick={() => setEditName(true)}>Ganti</button>
+            <button className="btn-link" aria-label="Ganti nama" onClick={() => setEditName(true)}>Ganti</button>
           </p>
         )}
       </div>
